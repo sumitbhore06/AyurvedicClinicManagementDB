@@ -30,6 +30,8 @@ tenancy/16-patient-delete-no-cascade.sql
 tenancy/17-clinic-settings.sql
 tenancy/18-letterhead-placement.sql
 tenancy/19-login-lockout.sql
+tenancy/21-encounter-note-edits.sql
+tenancy/22-audit-events.sql
 
 # ---------------------------------------------------------------- reference data
 # Order matters here and is not alphabetical:
