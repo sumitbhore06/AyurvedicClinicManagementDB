@@ -29,6 +29,7 @@ tenancy/15-link-doctor-to-staff.sql
 tenancy/16-patient-delete-no-cascade.sql
 tenancy/17-clinic-settings.sql
 tenancy/18-letterhead-placement.sql
+tenancy/19-login-lockout.sql
 
 # ---------------------------------------------------------------- reference data
 # Order matters here and is not alphabetical:
@@ -41,3 +42,12 @@ seed-branches-screen.sql
 seed-all-branches-permission.sql
 seed-pharmacy-import-export-screen.sql
 seed-settings-screen.sql
+
+# ---------------------------------------------------------------- late data migrations
+# Runs AFTER every seed, unlike the schema migrations above: it registers screens against
+# menus created by seed-access-rights-data / seed-role-access-baseline and grants them to
+# access levels by reading the Appointments and Manage Access Rights screens, which only
+# exist once those seeds have run.
+# NOTE: later schema migrations (21+) go back in the schema section above, so file numbers
+# no longer equal running order. This manifest is the order.
+tenancy/20-screens-for-every-api.sql
