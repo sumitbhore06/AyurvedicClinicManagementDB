@@ -29,6 +29,10 @@ tenancy/15-link-doctor-to-staff.sql
 tenancy/16-patient-delete-no-cascade.sql
 tenancy/17-clinic-settings.sql
 tenancy/18-letterhead-placement.sql
+tenancy/19-appointment-checked-in-at.sql
+tenancy/20-doctors-registration-number-filtered.sql
+tenancy/22-auth-sessions.sql
+tenancy/23-appointment-history-actor.sql
 
 # ---------------------------------------------------------------- reference data
 # Order matters here and is not alphabetical:
