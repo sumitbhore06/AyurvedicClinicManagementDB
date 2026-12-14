@@ -33,6 +33,7 @@ tenancy/19-appointment-checked-in-at.sql
 tenancy/20-doctors-registration-number-filtered.sql
 tenancy/22-auth-sessions.sql
 tenancy/23-appointment-history-actor.sql
+tenancy/24-front-desk-no-register-user.sql
 
 # ---------------------------------------------------------------- reference data
 # Order matters here and is not alphabetical:
