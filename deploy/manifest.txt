@@ -29,12 +29,18 @@ tenancy/15-link-doctor-to-staff.sql
 tenancy/16-patient-delete-no-cascade.sql
 tenancy/17-clinic-settings.sql
 tenancy/18-letterhead-placement.sql
+# From here two lines of work were numbered independently and then merged, so some
+# numbers appear twice (19, 20, 21, 22, 23). Every file keeps its own name anyway:
+# dbo.schema_versions records scripts by name, and renaming one a database has already
+# run makes it look new. The name is unique; the number is only a label.
+tenancy/19-login-lockout.sql
+tenancy/21-encounter-note-edits.sql
+tenancy/22-audit-events.sql
+tenancy/23-doctor-staff-delete-no-cascade.sql
 tenancy/19-appointment-checked-in-at.sql
 tenancy/20-doctors-registration-number-filtered.sql
-tenancy/21-login-lockout.sql
-tenancy/22-encounter-note-edits.sql
-tenancy/23-audit-events.sql
-tenancy/24-doctor-staff-delete-no-cascade.sql
+tenancy/22-auth-sessions.sql
+tenancy/23-appointment-history-actor.sql
 
 # ---------------------------------------------------------------- reference data
 # Order matters here and is not alphabetical:
@@ -49,7 +55,7 @@ seed-pharmacy-import-export-screen.sql
 seed-settings-screen.sql
 # ---------------------------------------------------------------- after the catalogue
 # Grants that need every menu, screen, section and field to exist first (API #86, #87, #88).
-tenancy/25-settings-access-baseline.sql
+tenancy/21-settings-access-baseline.sql
 
 # ---------------------------------------------------------------- late data migrations
 # Runs AFTER every seed, unlike the schema migrations above: it registers screens against
@@ -58,4 +64,6 @@ tenancy/25-settings-access-baseline.sql
 # exist once those seeds have run.
 # NOTE: later schema migrations (21+) go back in the schema section above, so file numbers
 # no longer equal running order. This manifest is the order.
-tenancy/26-screens-for-every-api.sql
+tenancy/20-screens-for-every-api.sql
+# Data only, against grants that exist once the seeds and the scripts above have run (API #119).
+tenancy/24-front-desk-no-register-user.sql
