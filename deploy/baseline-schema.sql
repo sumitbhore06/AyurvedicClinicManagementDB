@@ -1,6 +1,6 @@
 /*
     Baseline table schema for AyurvedicClinicMgmt.
-    Generated 2026-11-28 18:45 from . by Export-BaselineSchema.ps1.
+    Generated 2026-12-13 16:51 from . by Export-BaselineSchema.ps1.
 
     Run this against an EMPTY Azure SQL database, then run
     deploy/Apply-Database.ps1 against the same database to apply the
@@ -5758,6 +5758,9 @@ CREATE TABLE [dbo].[users](
 	[last_login] [datetime2](7) NULL,
 	[staff_id] [int] NULL,
 	[tenant_id] [int] NOT NULL,
+	[failed_login_count] [int] NOT NULL,
+	[last_failed_login_utc] [datetime2](7) NULL,
+	[lockout_end_utc] [datetime2](7) NULL,
  CONSTRAINT [PK_users] PRIMARY KEY CLUSTERED 
 (
 	[user_id] ASC
@@ -5796,6 +5799,12 @@ GO
 IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF_users_deleted]') AND type = 'D')
 BEGIN
 ALTER TABLE [dbo].[users] ADD  CONSTRAINT [DF_users_deleted]  DEFAULT ((0)) FOR [is_deleted]
+END
+
+GO
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF_users_failed_login_count]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[users] ADD  CONSTRAINT [DF_users_failed_login_count]  DEFAULT ((0)) FOR [failed_login_count]
 END
 
 GO

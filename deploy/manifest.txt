@@ -31,6 +31,10 @@ tenancy/17-clinic-settings.sql
 tenancy/18-letterhead-placement.sql
 tenancy/19-appointment-checked-in-at.sql
 tenancy/20-doctors-registration-number-filtered.sql
+tenancy/21-login-lockout.sql
+tenancy/22-encounter-note-edits.sql
+tenancy/23-audit-events.sql
+tenancy/24-doctor-staff-delete-no-cascade.sql
 
 # ---------------------------------------------------------------- reference data
 # Order matters here and is not alphabetical:
@@ -45,4 +49,13 @@ seed-pharmacy-import-export-screen.sql
 seed-settings-screen.sql
 # ---------------------------------------------------------------- after the catalogue
 # Grants that need every menu, screen, section and field to exist first (API #86, #87, #88).
-tenancy/21-settings-access-baseline.sql
+tenancy/25-settings-access-baseline.sql
+
+# ---------------------------------------------------------------- late data migrations
+# Runs AFTER every seed, unlike the schema migrations above: it registers screens against
+# menus created by seed-access-rights-data / seed-role-access-baseline and grants them to
+# access levels by reading the Appointments and Manage Access Rights screens, which only
+# exist once those seeds have run.
+# NOTE: later schema migrations (21+) go back in the schema section above, so file numbers
+# no longer equal running order. This manifest is the order.
+tenancy/26-screens-for-every-api.sql

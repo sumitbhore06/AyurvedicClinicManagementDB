@@ -1,6 +1,6 @@
 /*
     Shared catalogue rows for AyurvedicClinicMgmt - menus, screens, sections, fields.
-    Generated 2026-11-17 20:57 from . by Export-SharedCatalogue.ps1.
+    Generated 2026-12-13 16:51 from . by Export-SharedCatalogue.ps1.
 
     Run AFTER baseline-schema.sql and BEFORE provisioning the first clinic.
     Provisioning grants access against these rows; it does not create them, so a
@@ -13,7 +13,7 @@ SET NOCOUNT ON;
 SET XACT_ABORT ON;
 GO
 
------------------------------------------------------------------- menus (32 rows)
+------------------------------------------------------------------ menus (33 rows)
 IF NOT EXISTS (SELECT 1 FROM dbo.[menus])
 BEGIN
     SET IDENTITY_INSERT dbo.[menus] ON;
@@ -49,13 +49,14 @@ BEGIN
     INSERT INTO dbo.[menus] ([menu_id], [menu_name], [menu_description], [menu_type], [module], [parent_menu_id], [menu_order], [menu_icon], [menu_url], [menu_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (30, N'Bulk Import / Export', NULL, N'Screen', N'Pharmacy', NULL, 60, N'swap_vert', NULL, N'/pharmacy-import-export', NULL, '2026-08-13T18:09:15.020', NULL, '2026-08-13T18:09:15.020', 1, 0);
     INSERT INTO dbo.[menus] ([menu_id], [menu_name], [menu_description], [menu_type], [module], [parent_menu_id], [menu_order], [menu_icon], [menu_url], [menu_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (31, N'Branches', NULL, N'Screen', N'Management', NULL, 25, N'store', NULL, N'/branches', NULL, '2026-08-17T19:34:11.470', NULL, '2026-08-17T19:34:11.470', 1, 0);
     INSERT INTO dbo.[menus] ([menu_id], [menu_name], [menu_description], [menu_type], [module], [parent_menu_id], [menu_order], [menu_icon], [menu_url], [menu_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (32, N'All Branches', NULL, N'Screen', N'Reports', NULL, 10, N'compare_arrows', NULL, N'/branch-comparison', NULL, '2026-08-18T06:00:59.080', NULL, '2026-08-18T06:00:59.080', 1, 0);
+    INSERT INTO dbo.[menus] ([menu_id], [menu_name], [menu_description], [menu_type], [module], [parent_menu_id], [menu_order], [menu_icon], [menu_url], [menu_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (33, N'Settings', NULL, N'Screen', N'Administration', NULL, 90, N'settings', NULL, N'/settings', NULL, '2026-11-28T08:14:29.123', NULL, '2026-11-28T08:14:29.123', 1, 0);
     SET IDENTITY_INSERT dbo.[menus] OFF;
     PRINT '  menus seeded';
 END
 ELSE PRINT '  menus already has rows - left alone';
 GO
 
------------------------------------------------------------------- screens (16 rows)
+------------------------------------------------------------------ screens (25 rows)
 IF NOT EXISTS (SELECT 1 FROM dbo.[screens])
 BEGIN
     SET IDENTITY_INSERT dbo.[screens] ON;
@@ -75,6 +76,15 @@ BEGIN
     INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (14, N'Refunds', N'Refunds issued against payments', 10, NULL, N'/refunds', NULL, '2026-08-13T19:35:48.850', NULL, '2026-08-13T19:35:48.850', 1, 0);
     INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (15, N'Branches', N'Open branches, close them, and say who works where', 31, NULL, N'/branches', NULL, '2026-08-17T19:34:11.740', NULL, '2026-08-17T19:34:11.740', 1, 0);
     INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (16, N'All Branches', N'See the whole clinic at once, and compare its branches side by side', 32, NULL, N'/branch-comparison', NULL, '2026-08-18T06:00:59.140', NULL, '2026-08-18T06:00:59.140', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (17, N'Settings', N'Set the clinic logo, address and prescription layout', 33, NULL, N'/settings', NULL, '2026-11-28T08:14:29.133', NULL, '2026-11-28T08:14:29.133', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (1017, N'Inventory', N'Medicine stock and stock movements', 11, NULL, N'/inventory', NULL, '2026-12-13T07:04:04.063', NULL, '2026-12-13T07:04:04.063', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (1018, N'Panchakarma Queue', N'Run Panchakarma sessions from the worklist', 26, NULL, N'/panchakarma-worklist', NULL, '2026-12-13T07:04:04.063', NULL, '2026-12-13T07:04:04.063', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (1019, N'Panchakarma Rooms', N'Manage therapy rooms', 28, NULL, N'/panchakarma-rooms', NULL, '2026-12-13T07:04:04.063', NULL, '2026-12-13T07:04:04.063', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (1020, N'Panchakarma Therapies', N'Manage the Panchakarma therapy master', 27, NULL, N'/panchakarma-therapies', NULL, '2026-12-13T07:04:04.063', NULL, '2026-12-13T07:04:04.063', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (1021, N'Pharmacy Counter', N'Dispense prescriptions at the counter', 3, NULL, N'/pharmacy-dispense', NULL, '2026-12-13T07:04:04.063', NULL, '2026-12-13T07:04:04.063', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (1022, N'Purchase Orders', N'Raise and receive purchase orders', 17, NULL, N'/purchase-orders', NULL, '2026-12-13T07:04:04.063', NULL, '2026-12-13T07:04:04.063', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (1023, N'Stock Alerts', N'Low-stock and expiry alerts', 20, NULL, N'/stock-alerts', NULL, '2026-12-13T07:04:04.063', NULL, '2026-12-13T07:04:04.063', 1, 0);
+    INSERT INTO dbo.[screens] ([screen_id], [screen_name], [screen_description], [menu_id], [screen_url], [screen_route], [created_by], [created_at], [updated_by], [updated_at], [is_active], [is_deleted]) VALUES (1024, N'Therapist Schedules', N'Manage therapist diaries and slots', 29, NULL, N'/therapist-schedules', NULL, '2026-12-13T07:04:04.063', NULL, '2026-12-13T07:04:04.063', 1, 0);
     SET IDENTITY_INSERT dbo.[screens] OFF;
     PRINT '  screens seeded';
 END
