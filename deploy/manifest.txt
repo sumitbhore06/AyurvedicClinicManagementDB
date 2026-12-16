@@ -48,3 +48,4 @@ seed-branches-screen.sql
 seed-all-branches-permission.sql
 seed-pharmacy-import-export-screen.sql
 seed-settings-screen.sql
+seed-admin-section-rights.sql
