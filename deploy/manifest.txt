@@ -36,6 +36,8 @@ tenancy/23-appointment-history-actor.sql
 tenancy/24-front-desk-no-register-user.sql
 tenancy/25-appointment-advice-link.sql
 tenancy/26-patient-history-not-applicable.sql
+tenancy/27-screens-slots-reminders.sql
+tenancy/28-menu-screens-pharmacy-and-queue.sql
 
 # ---------------------------------------------------------------- reference data
 # Order matters here and is not alphabetical:
